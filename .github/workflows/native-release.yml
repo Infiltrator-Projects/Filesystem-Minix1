@@ -117,7 +117,7 @@ jobs:
           # native corpus checks above must have passed before reaching here.
           if [[ "$tag" == v1.0.0 ]]; then
             prior="$(git ls-remote --refs origin refs/tags/v1.0.0 | cut -f1)"
-            if [[ "$prior" == db13291c89110274e7ccd03feff0352b9896cf32 ]]; then
+            if [[ "$prior" == 3f533e082dfb9cd36e7a3b320f0f10ebba19ac5f ]]; then
               test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
               test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
               (cd dist && sha256sum -- *.deb *.run > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
