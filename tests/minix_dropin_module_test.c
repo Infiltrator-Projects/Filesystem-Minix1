@@ -776,7 +776,7 @@ static int test_multizone(void)
             IfsFsAllocationRangeV2 ranges[8];count=0;
             if(alloc->map(m,at,ranges,8,&count)!=IFS_FS_OK||!count)return fail("zone allocation map");
             for(uint32_t i=0;i<count;++i){
-                if(ranges[i].offset!=at||!ranges[i].length)return fail("zone range coverage");
+                if(ranges[i].physical_offset!=at||!ranges[i].length)return fail("zone range coverage");
                 if(ranges[i].state==IFS_FS_SPACE_FREE)free_bytes+=ranges[i].length;
                 at+=ranges[i].length;
             }
