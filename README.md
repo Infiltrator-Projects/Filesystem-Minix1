@@ -19,7 +19,7 @@ MINIX filesystem version 1 — independent native InfiltratorOS Common V2 provid
 
 Version 1 uses 32-byte inodes, 16-bit zone pointers, and 14- or 30-byte filename profiles identified by magic 0x137f or 0x138f. Both name lengths remain modes of this provider. Preserve native inode/zone bitmaps, indirect addressing and sparse holes.
 
-**Status: native implementation extracted — exact-revision qualification pending.** Production identity `minix1` accepts only V1 signatures; `MINIX1.so` contains the hosted provider and its freestanding reader. The native engine, staged namespace/data operations, handles, metadata, bitmap allocation, conservative repair and relocation are inherited as locally owned source from the pinned combined implementation. The public formatter accepts selector 0 or 1 (30-byte names) and 4 (14-byte names); other selectors are rejected before writes.
+**Status: native implementation extracted — exact-revision qualification pending.** Production identity `minix1` accepts only V1 signatures; `MINIX1.so` is a single standalone Common V2 module used by Boot and the operating system. The native engine, staged namespace/data operations, handles, metadata, bitmap allocation, conservative repair and relocation are inherited as locally owned source from the pinned combined implementation. The public formatter accepts selector 0 or 1 (30-byte names) and 4 (14-byte names); other selectors are rejected before writes.
 
 ## 2. Implementation and integration contract
 
