@@ -32,7 +32,7 @@ jobs:
           trap 'rm -rf "$stage"' EXIT
           DESTDIR="$stage" cmake --install build-cmake
           test "$(find "$stage" -type f | wc -l)" -eq 2
-          test -f "$stage/System/Filesystems/MINIX1.so"
-          test -f "$stage/System/Resources/Documentation/Filesystem-Minix1.pdf"
-          test "$(head -c 5 "$stage/System/Resources/Documentation/Filesystem-Minix1.pdf")" = '%PDF-'
+          test -f "$stage/System/Libraries/Filesystems/Minix 1.so"
+          test -f "$stage/System/Resources/Manuals/Filesystems/Minix 1.pdf"
+          test "$(head -c 5 "$stage/System/Resources/Manuals/Filesystems/Minix 1.pdf")" = '%PDF-'
     if: ${{ ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
